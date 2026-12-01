@@ -659,9 +659,7 @@ Global___Agent: _TypeAlias = Agent  # noqa: Y015
 
 @_typing.final
 class WarmTransferAgentSettings(_message.Message):
-    """The agent's settings of warm transfer intros. A text a <code>WarmTransferIntroConfig</code> leaves empty falls back
-    to the agent's text for the intro's language, then to the built-in default.
-    """
+    """The agent's settings of warm transfer intros. A text a <code>WarmTransferIntroConfig</code> leaves empty falls back to the agent's text for the intro's language, then to the built-in default."""
 
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -748,9 +746,7 @@ Global___WarmTransferAgentSettings: _TypeAlias = WarmTransferAgentSettings  # no
 
 @_typing.final
 class WarmTransferAgentTexts(_message.Message):
-    """The default texts of warm transfer intros in one language. An empty text = the built-in default. The fields and
-    placeholders are those of the same-named fields of <code>WarmTransferIntroConfig</code>.
-    """
+    """The default texts of warm transfer intros in one language. An empty text = the built-in default. The fields and placeholders are those of the same-named fields of <code>WarmTransferIntroConfig</code>."""
 
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -794,10 +790,7 @@ Global___WarmTransferAgentTexts: _TypeAlias = WarmTransferAgentTexts  # noqa: Y0
 
 @_typing.final
 class WarmTransferAgentLexicon(_message.Message):
-    """Additional entries of the closed decision lexicon of warm transfer intros in one language, matched before an LLM
-    classifies an answer. At most 50 entries in <code>accept_phrases</code> and <code>decline_phrases</code>
-    together.
-    """
+    """Additional entries of the closed decision lexicon of warm transfer intros in one language, matched before an LLM classifies an answer. At most 50 entries in <code>accept_phrases</code> and <code>decline_phrases</code> together."""
 
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -893,8 +886,11 @@ class CreateAgentRequest(_message.Message):
 
     AGENT_FIELD_NUMBER: _builtins.int
     AGENT_VIEW_FIELD_NUMBER: _builtins.int
+    SKIP_SYSTEM_ENTITIES_FIELD_NUMBER: _builtins.int
     agent_view: Global___AgentView.ValueType
     """Optional. Specify the view of the returned agent (sparse view by default)"""
+    skip_system_entities: _builtins.bool
+    """Optional. If <code>true</code>, the system entity types (<code>sys.*</code>) are created without their predefined entities, which makes the creation considerably faster"""
     @_builtins.property
     def agent(self) -> Global___Agent:
         """The agent"""
@@ -904,10 +900,11 @@ class CreateAgentRequest(_message.Message):
         *,
         agent: Global___Agent | None = ...,
         agent_view: Global___AgentView.ValueType = ...,
+        skip_system_entities: _builtins.bool = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["agent", b"agent"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["agent", b"agent", "agent_view", b"agent_view"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["agent", b"agent", "agent_view", b"agent_view", "skip_system_entities", b"skip_system_entities"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -4174,9 +4171,7 @@ Global___CreateProjectTechnicalUserRequest: _TypeAlias = CreateProjectTechnicalU
 
 @_typing.final
 class CreateProjectTechnicalUserResponse(_message.Message):
-    """Response with the freshly minted technical user's credentials.
-    The password is returned ONCE and cannot be retrieved later.
-    """
+    """Response with the freshly minted technical user's credentials. The password is returned ONCE and cannot be retrieved later."""
 
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -4356,9 +4351,7 @@ Global___RotateProjectTechnicalUserPasswordRequest: _TypeAlias = RotateProjectTe
 
 @_typing.final
 class RotateProjectTechnicalUserPasswordResponse(_message.Message):
-    """Response with the rotated password.
-    The password is returned ONCE and cannot be retrieved later.
-    """
+    """Response with the rotated password. The password is returned ONCE and cannot be retrieved later."""
 
     DESCRIPTOR: _descriptor.Descriptor
 
