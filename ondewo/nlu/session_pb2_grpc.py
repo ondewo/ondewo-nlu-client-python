@@ -302,6 +302,16 @@ class SessionsStub:
                 request_serializer=ondewo_dot_nlu_dot_session__pb2.ListAudioFilesRequest.SerializeToString,
                 response_deserializer=ondewo_dot_nlu_dot_session__pb2.ListAudioFilesResponse.FromString,
                 _registered_method=True)
+        self.ListLlmAgentTeamRuns = channel.unary_unary(
+                '/ondewo.nlu.Sessions/ListLlmAgentTeamRuns',
+                request_serializer=ondewo_dot_nlu_dot_session__pb2.ListLlmAgentTeamRunsRequest.SerializeToString,
+                response_deserializer=ondewo_dot_nlu_dot_session__pb2.ListLlmAgentTeamRunsResponse.FromString,
+                _registered_method=True)
+        self.GetLlmAgentTeamConfigSnapshot = channel.unary_unary(
+                '/ondewo.nlu.Sessions/GetLlmAgentTeamConfigSnapshot',
+                request_serializer=ondewo_dot_nlu_dot_session__pb2.GetLlmAgentTeamConfigSnapshotRequest.SerializeToString,
+                response_deserializer=ondewo_dot_nlu_dot_session__pb2.LlmAgentTeamConfigSnapshot.FromString,
+                _registered_method=True)
 
 
 class SessionsServicer:
@@ -726,6 +736,24 @@ class SessionsServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def ListLlmAgentTeamRuns(self, request, context):
+        """LLM agent team runs
+
+        Lists the runs of LLM agent teams (AI Teams) of an agent, newest first, narrowed by an
+        LlmAgentTeamRunFilter. One run is one turn of a session that an LLM agent team answered.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetLlmAgentTeamConfigSnapshot(self, request, context):
+        """Returns the LLM agent team configuration a run was executed with, by the run's
+        llm_agent_team_run_config_hash.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_SessionsServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -993,6 +1021,16 @@ def add_SessionsServicer_to_server(servicer, server):
                     servicer.ListAudioFiles,
                     request_deserializer=ondewo_dot_nlu_dot_session__pb2.ListAudioFilesRequest.FromString,
                     response_serializer=ondewo_dot_nlu_dot_session__pb2.ListAudioFilesResponse.SerializeToString,
+            ),
+            'ListLlmAgentTeamRuns': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListLlmAgentTeamRuns,
+                    request_deserializer=ondewo_dot_nlu_dot_session__pb2.ListLlmAgentTeamRunsRequest.FromString,
+                    response_serializer=ondewo_dot_nlu_dot_session__pb2.ListLlmAgentTeamRunsResponse.SerializeToString,
+            ),
+            'GetLlmAgentTeamConfigSnapshot': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetLlmAgentTeamConfigSnapshot,
+                    request_deserializer=ondewo_dot_nlu_dot_session__pb2.GetLlmAgentTeamConfigSnapshotRequest.FromString,
+                    response_serializer=ondewo_dot_nlu_dot_session__pb2.LlmAgentTeamConfigSnapshot.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -2427,6 +2465,60 @@ class Sessions:
             '/ondewo.nlu.Sessions/ListAudioFiles',
             ondewo_dot_nlu_dot_session__pb2.ListAudioFilesRequest.SerializeToString,
             ondewo_dot_nlu_dot_session__pb2.ListAudioFilesResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListLlmAgentTeamRuns(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/ondewo.nlu.Sessions/ListLlmAgentTeamRuns',
+            ondewo_dot_nlu_dot_session__pb2.ListLlmAgentTeamRunsRequest.SerializeToString,
+            ondewo_dot_nlu_dot_session__pb2.ListLlmAgentTeamRunsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetLlmAgentTeamConfigSnapshot(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/ondewo.nlu.Sessions/GetLlmAgentTeamConfigSnapshot',
+            ondewo_dot_nlu_dot_session__pb2.GetLlmAgentTeamConfigSnapshotRequest.SerializeToString,
+            ondewo_dot_nlu_dot_session__pb2.LlmAgentTeamConfigSnapshot.FromString,
             options,
             channel_credentials,
             insecure,

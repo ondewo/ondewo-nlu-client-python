@@ -56,6 +56,7 @@ from ondewo.nlu.session_pb2 import (
     GetFeedbackStatisticsTimeSeriesRequest,
     GetFeedbackStatisticsTimeSeriesResponse,
     GetLatestSessionReviewRequest,
+    GetLlmAgentTeamConfigSnapshotRequest,
     GetSessionFeedbackRequest,
     GetSessionRequest,
     GetSessionReviewRequest,
@@ -75,6 +76,8 @@ from ondewo.nlu.session_pb2 import (
     ListInputContextsResponse,
     ListLanguageCodesOfAllSessionsRequest,
     ListLanguageCodesResponse,
+    ListLlmAgentTeamRunsRequest,
+    ListLlmAgentTeamRunsResponse,
     ListMatchedEntityTypesOfAllSessionsRequest,
     ListMatchedEntityTypesResponse,
     ListMatchedIntentsOfAllSessionsRequest,
@@ -104,6 +107,7 @@ from ondewo.nlu.session_pb2 import (
     ListTagsResponse,
     ListUserIdsOfAllSessionsRequest,
     ListUserIdsResponse,
+    LlmAgentTeamConfigSnapshot,
     PrepareWarmTransferIntroRequest,
     PrepareWarmTransferIntroResponse,
     Session,
@@ -411,4 +415,15 @@ class Sessions(ServicesInterface):
 
     def list_audio_files(self, request: ListAudioFilesRequest) -> ListAudioFilesResponse:
         response: ListAudioFilesResponse = self.stub.ListAudioFiles(request, metadata=self.metadata)
+        return response
+
+    def list_llm_agent_team_runs(self, request: ListLlmAgentTeamRunsRequest) -> ListLlmAgentTeamRunsResponse:
+        response: ListLlmAgentTeamRunsResponse = self.stub.ListLlmAgentTeamRuns(request, metadata=self.metadata)
+        return response
+
+    def get_llm_agent_team_config_snapshot(
+        self,
+        request: GetLlmAgentTeamConfigSnapshotRequest,
+    ) -> LlmAgentTeamConfigSnapshot:
+        response: LlmAgentTeamConfigSnapshot = self.stub.GetLlmAgentTeamConfigSnapshot(request, metadata=self.metadata)
         return response

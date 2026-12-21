@@ -788,6 +788,38 @@ AUDIO_FILE_RESOURCE_TYPE_S2T_AND_T2S: AudioFileResourceType.ValueType  # 3
 """Audio file from speech to text and text to speech"""
 Global___AudioFileResourceType: _TypeAlias = AudioFileResourceType  # noqa: Y015
 
+class _LlmAgentTeamRunStatus:
+    ValueType = _typing.NewType("ValueType", _builtins.int)
+    V: _TypeAlias = ValueType  # noqa: Y015
+
+class _LlmAgentTeamRunStatusEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_LlmAgentTeamRunStatus.ValueType], _builtins.type):
+    DESCRIPTOR: _descriptor.EnumDescriptor
+    LLM_AGENT_TEAM_RUN_STATUS_UNSPECIFIED: _LlmAgentTeamRunStatus.ValueType  # 0
+    """Not set."""
+    LLM_AGENT_TEAM_RUN_STATUS_COMPLETED: _LlmAgentTeamRunStatus.ValueType  # 1
+    """The team answered the turn."""
+    LLM_AGENT_TEAM_RUN_STATUS_FAILED: _LlmAgentTeamRunStatus.ValueType  # 2
+    """A node of the team raised an error and the team handed on no answer, or the turn raised an error after the team
+    started. A run of such a turn has no session step.
+    """
+    LLM_AGENT_TEAM_RUN_STATUS_STOPPED: _LlmAgentTeamRunStatus.ValueType  # 3
+    """The turn was cancelled or interrupted before the caller heard all of its answer."""
+
+class LlmAgentTeamRunStatus(_LlmAgentTeamRunStatus, metaclass=_LlmAgentTeamRunStatusEnumTypeWrapper):
+    """Outcome of one run of an LLM agent team (AI Team), reported by <code>LlmAgentTeamRun</code>."""
+
+LLM_AGENT_TEAM_RUN_STATUS_UNSPECIFIED: LlmAgentTeamRunStatus.ValueType  # 0
+"""Not set."""
+LLM_AGENT_TEAM_RUN_STATUS_COMPLETED: LlmAgentTeamRunStatus.ValueType  # 1
+"""The team answered the turn."""
+LLM_AGENT_TEAM_RUN_STATUS_FAILED: LlmAgentTeamRunStatus.ValueType  # 2
+"""A node of the team raised an error and the team handed on no answer, or the turn raised an error after the team
+started. A run of such a turn has no session step.
+"""
+LLM_AGENT_TEAM_RUN_STATUS_STOPPED: LlmAgentTeamRunStatus.ValueType  # 3
+"""The turn was cancelled or interrupted before the caller heard all of its answer."""
+Global___LlmAgentTeamRunStatus: _TypeAlias = LlmAgentTeamRunStatus  # noqa: Y015
+
 @_typing.final
 class DetectIntentRequest(_message.Message):
     """The request to detect user&apos;s intent."""
@@ -2441,6 +2473,7 @@ class LlmTelemetryReport(_message.Message):
     TOOL_CALL_DURATION_SECONDS_TOTAL_FIELD_NUMBER: _builtins.int
     SAFETY_STATS_FIELD_NUMBER: _builtins.int
     BASE_URLS_USED_FIELD_NUMBER: _builtins.int
+    LLM_AGENT_NODE_EVENTS_FIELD_NUMBER: _builtins.int
     tool_call_count_total: _builtins.int
     """Sum of LlmTelemetry.tool_call_count across llm_telemetries."""
     llm_call_count: _builtins.int
@@ -2516,6 +2549,13 @@ class LlmTelemetryReport(_message.Message):
         distinct base URL in scope.
         """
 
+    @_builtins.property
+    def llm_agent_node_events(self) -> _containers.RepeatedCompositeFieldContainer[Global___LlmAgentNodeEvent]:
+        """The AI Team node events of the turn, as the streaming DetectIntent reported them live (<code>LlmAgentNodeEvent</code>):
+        a started and a completed or failed event per node run, nested nodes included. Kept with the turn's report so a
+        client can replay the turn on the AI Team graph after the stream has ended. Empty for a turn no AI Team answered.
+        """
+
     def __init__(
         self,
         *,
@@ -2540,10 +2580,11 @@ class LlmTelemetryReport(_message.Message):
         tool_call_duration_seconds_total: _builtins.float = ...,
         safety_stats: Global___LlmSafetyStats | None = ...,
         base_urls_used: _abc.Iterable[Global___LlmBaseUrlUsage] | None = ...,
+        llm_agent_node_events: _abc.Iterable[Global___LlmAgentNodeEvent] | None = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["cache_stats", b"cache_stats", "error_stats", b"error_stats", "latency_stats", b"latency_stats", "llm_token_usage", b"llm_token_usage", "safety_stats", b"safety_stats"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["agents_used", b"agents_used", "base_urls_used", b"base_urls_used", "cache_stats", b"cache_stats", "ccai_services_used", b"ccai_services_used", "duration_seconds_total", b"duration_seconds_total", "error_stats", b"error_stats", "finish_reason_distribution", b"finish_reason_distribution", "latency_stats", b"latency_stats", "llm_call_count", b"llm_call_count", "llm_telemetries", b"llm_telemetries", "llm_token_usage", b"llm_token_usage", "models_used", b"models_used", "providers_used", b"providers_used", "reasoning_effort_distribution", b"reasoning_effort_distribution", "safety_stats", b"safety_stats", "thinking_duration_seconds_total", b"thinking_duration_seconds_total", "thinking_tokens_total", b"thinking_tokens_total", "tool_call_count_total", b"tool_call_count_total", "tool_call_duration_seconds_total", b"tool_call_duration_seconds_total", "tool_call_tokens_total", b"tool_call_tokens_total", "tools_used", b"tools_used"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["agents_used", b"agents_used", "base_urls_used", b"base_urls_used", "cache_stats", b"cache_stats", "ccai_services_used", b"ccai_services_used", "duration_seconds_total", b"duration_seconds_total", "error_stats", b"error_stats", "finish_reason_distribution", b"finish_reason_distribution", "latency_stats", b"latency_stats", "llm_agent_node_events", b"llm_agent_node_events", "llm_call_count", b"llm_call_count", "llm_telemetries", b"llm_telemetries", "llm_token_usage", b"llm_token_usage", "models_used", b"models_used", "providers_used", b"providers_used", "reasoning_effort_distribution", b"reasoning_effort_distribution", "safety_stats", b"safety_stats", "thinking_duration_seconds_total", b"thinking_duration_seconds_total", "thinking_tokens_total", b"thinking_tokens_total", "tool_call_count_total", b"tool_call_count_total", "tool_call_duration_seconds_total", b"tool_call_duration_seconds_total", "tool_call_tokens_total", b"tool_call_tokens_total", "tools_used", b"tools_used"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -8312,3 +8353,287 @@ class GetAudioFileOfSessionRequest(_message.Message):
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___GetAudioFileOfSessionRequest: _TypeAlias = GetAudioFileOfSessionRequest  # noqa: Y015
+
+@_typing.final
+class LlmAgentTeamRun(_message.Message):
+    """One run of an LLM agent team (AI Team): one turn of a session that the team answered. Written by the server when the turn's session step is stored, or on its own for a turn that raised an error before its step was stored, and deleted with its step or its session; read-only for clients. The events of the run are read from the session step itself (<code>GetSession</code>), so a run is the index entry that finds them."""
+
+    DESCRIPTOR: _descriptor.Descriptor
+
+    NAME_FIELD_NUMBER: _builtins.int
+    LLM_AGENT_TEAM_RUN_SESSION_ID_FIELD_NUMBER: _builtins.int
+    LLM_AGENT_TEAM_RUN_SESSION_STEP_ID_FIELD_NUMBER: _builtins.int
+    LLM_AGENT_TEAM_RUN_CCAI_SERVICE_NAME_FIELD_NUMBER: _builtins.int
+    LLM_AGENT_TEAM_RUN_CCAI_SERVICE_DISPLAY_NAME_FIELD_NUMBER: _builtins.int
+    LLM_AGENT_TEAM_RUN_LANGUAGE_CODE_FIELD_NUMBER: _builtins.int
+    LLM_AGENT_TEAM_RUN_START_TIME_FIELD_NUMBER: _builtins.int
+    LLM_AGENT_TEAM_RUN_DURATION_IN_S_FIELD_NUMBER: _builtins.int
+    LLM_AGENT_TEAM_RUN_STATUS_FIELD_NUMBER: _builtins.int
+    LLM_AGENT_TEAM_RUN_NODE_RUN_COUNT_FIELD_NUMBER: _builtins.int
+    LLM_AGENT_TEAM_RUN_USER_QUERY_TEXT_FIELD_NUMBER: _builtins.int
+    LLM_AGENT_TEAM_RUN_CONFIG_HASH_FIELD_NUMBER: _builtins.int
+    CREATED_AT_FIELD_NUMBER: _builtins.int
+    CREATED_BY_FIELD_NUMBER: _builtins.int
+    name: _builtins.str
+    """The resource name of the run.
+    Format: <pre><code>projects/&lt;project_uuid&gt;/agent/sessions/&lt;session_uuid&gt;/llmagentteamruns/&lt;run_uuid&gt;</code></pre>
+    """
+    llm_agent_team_run_session_id: _builtins.str
+    """The session the run belongs to.
+    Format: <pre><code>projects/&lt;project_uuid&gt;/agent/sessions/&lt;session_uuid&gt;</code></pre>
+    """
+    llm_agent_team_run_session_step_id: _builtins.str
+    """The session step of the turn the team answered; a replay of the run starts there. Empty for a run of a turn that
+    raised an error before its step was stored (<code>LLM_AGENT_TEAM_RUN_STATUS_FAILED</code>).
+    Format: <pre><code>projects/&lt;project_uuid&gt;/agent/sessions/&lt;session_uuid&gt;/sessionsteps/&lt;session_step_uuid&gt;</code></pre>
+    """
+    llm_agent_team_run_ccai_service_name: _builtins.str
+    """Resource name of the <code>CcaiService</code> of the team that ran."""
+    llm_agent_team_run_ccai_service_display_name: _builtins.str
+    """Display name of that <code>CcaiService</code> when the run was stored. A label only, never an identifier."""
+    llm_agent_team_run_language_code: _builtins.str
+    """Language code of the turn, e.g. <code>en</code>."""
+    llm_agent_team_run_duration_in_s: _builtins.float
+    """How long the team ran on the turn, in seconds."""
+    llm_agent_team_run_status: Global___LlmAgentTeamRunStatus.ValueType
+    """Outcome of the run."""
+    llm_agent_team_run_node_run_count: _builtins.int
+    """Number of node runs of the team in the turn, nested nodes included."""
+    llm_agent_team_run_user_query_text: _builtins.str
+    """The text of the turn as the session step stores it, with secrets redacted and cut to a preview length."""
+    llm_agent_team_run_config_hash: _builtins.str
+    """SHA-256 (lower-case hex) of the canonical JSON of the team configuration the run was executed with. Two runs
+    with the same hash ran the same configuration; <code>GetLlmAgentTeamConfigSnapshot</code> returns it. Empty
+    when the configuration could not be hashed.
+    """
+    created_by: _builtins.str
+    """The user whose turn the team answered."""
+    @_builtins.property
+    def llm_agent_team_run_start_time(self) -> _timestamp_pb2.Timestamp:
+        """When the team started on the turn."""
+
+    @_builtins.property
+    def created_at(self) -> _timestamp_pb2.Timestamp:
+        """When the run was stored."""
+
+    def __init__(
+        self,
+        *,
+        name: _builtins.str = ...,
+        llm_agent_team_run_session_id: _builtins.str = ...,
+        llm_agent_team_run_session_step_id: _builtins.str = ...,
+        llm_agent_team_run_ccai_service_name: _builtins.str = ...,
+        llm_agent_team_run_ccai_service_display_name: _builtins.str = ...,
+        llm_agent_team_run_language_code: _builtins.str = ...,
+        llm_agent_team_run_start_time: _timestamp_pb2.Timestamp | None = ...,
+        llm_agent_team_run_duration_in_s: _builtins.float = ...,
+        llm_agent_team_run_status: Global___LlmAgentTeamRunStatus.ValueType = ...,
+        llm_agent_team_run_node_run_count: _builtins.int = ...,
+        llm_agent_team_run_user_query_text: _builtins.str = ...,
+        llm_agent_team_run_config_hash: _builtins.str = ...,
+        created_at: _timestamp_pb2.Timestamp | None = ...,
+        created_by: _builtins.str = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["created_at", b"created_at", "llm_agent_team_run_start_time", b"llm_agent_team_run_start_time"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["created_at", b"created_at", "created_by", b"created_by", "llm_agent_team_run_ccai_service_display_name", b"llm_agent_team_run_ccai_service_display_name", "llm_agent_team_run_ccai_service_name", b"llm_agent_team_run_ccai_service_name", "llm_agent_team_run_config_hash", b"llm_agent_team_run_config_hash", "llm_agent_team_run_duration_in_s", b"llm_agent_team_run_duration_in_s", "llm_agent_team_run_language_code", b"llm_agent_team_run_language_code", "llm_agent_team_run_node_run_count", b"llm_agent_team_run_node_run_count", "llm_agent_team_run_session_id", b"llm_agent_team_run_session_id", "llm_agent_team_run_session_step_id", b"llm_agent_team_run_session_step_id", "llm_agent_team_run_start_time", b"llm_agent_team_run_start_time", "llm_agent_team_run_status", b"llm_agent_team_run_status", "llm_agent_team_run_user_query_text", b"llm_agent_team_run_user_query_text", "name", b"name"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___LlmAgentTeamRun: _TypeAlias = LlmAgentTeamRun  # noqa: Y015
+
+@_typing.final
+class LlmAgentTeamRunFilter(_message.Message):
+    """Narrows <code>ListLlmAgentTeamRunsRequest</code> to runs of interest. Every field is optional; an empty field does not narrow the list."""
+
+    DESCRIPTOR: _descriptor.Descriptor
+
+    CCAI_SERVICE_NAMES_FIELD_NUMBER: _builtins.int
+    SESSION_IDS_FIELD_NUMBER: _builtins.int
+    STATUSES_FIELD_NUMBER: _builtins.int
+    EARLIEST_FIELD_NUMBER: _builtins.int
+    LATEST_FIELD_NUMBER: _builtins.int
+    LANGUAGE_CODES_FIELD_NUMBER: _builtins.int
+    @_builtins.property
+    def ccai_service_names(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]:
+        """Only runs of these <code>CcaiService</code> resource names."""
+
+    @_builtins.property
+    def session_ids(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]:
+        """Only runs of these sessions, at most 100.
+        Format: <pre><code>projects/&lt;project_uuid&gt;/agent/sessions/&lt;session_uuid&gt;</code></pre>
+        """
+
+    @_builtins.property
+    def statuses(self) -> _containers.RepeatedScalarFieldContainer[Global___LlmAgentTeamRunStatus.ValueType]:
+        """Only runs with one of these outcomes."""
+
+    @_builtins.property
+    def earliest(self) -> _timestamp_pb2.Timestamp:
+        """Only runs started at or after this time."""
+
+    @_builtins.property
+    def latest(self) -> _timestamp_pb2.Timestamp:
+        """Only runs started at or before this time."""
+
+    @_builtins.property
+    def language_codes(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]:
+        """Only runs in one of these language codes."""
+
+    def __init__(
+        self,
+        *,
+        ccai_service_names: _abc.Iterable[_builtins.str] | None = ...,
+        session_ids: _abc.Iterable[_builtins.str] | None = ...,
+        statuses: _abc.Iterable[Global___LlmAgentTeamRunStatus.ValueType] | None = ...,
+        earliest: _timestamp_pb2.Timestamp | None = ...,
+        latest: _timestamp_pb2.Timestamp | None = ...,
+        language_codes: _abc.Iterable[_builtins.str] | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["earliest", b"earliest", "latest", b"latest"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["ccai_service_names", b"ccai_service_names", "earliest", b"earliest", "language_codes", b"language_codes", "latest", b"latest", "session_ids", b"session_ids", "statuses", b"statuses"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___LlmAgentTeamRunFilter: _TypeAlias = LlmAgentTeamRunFilter  # noqa: Y015
+
+@_typing.final
+class ListLlmAgentTeamRunsRequest(_message.Message):
+    """Request to list the runs of the LLM agent teams of an agent."""
+
+    DESCRIPTOR: _descriptor.Descriptor
+
+    PARENT_FIELD_NUMBER: _builtins.int
+    LLM_AGENT_TEAM_RUN_FILTER_FIELD_NUMBER: _builtins.int
+    PAGE_TOKEN_FIELD_NUMBER: _builtins.int
+    FIELD_MASK_FIELD_NUMBER: _builtins.int
+    parent: _builtins.str
+    """Required. The agent whose runs are listed.
+    Format: <pre><code>projects/&lt;project_uuid&gt;/agent</code></pre>
+    """
+    page_token: _builtins.str
+    """Optional. The <code>next_page_token</code> of the previous response; empty for the first page.
+    Format: <pre><code>current_index-&lt;index of the first run&gt;--page_size-&lt;runs per page&gt;</code></pre>
+    e.g. <code>current_index-0--page_size-20</code> is the first page of 20 runs and
+    <code>current_index-20--page_size-20</code> the second. The server caps the page size at 100.
+    """
+    @_builtins.property
+    def llm_agent_team_run_filter(self) -> Global___LlmAgentTeamRunFilter:
+        """Optional. Narrows the list."""
+
+    @_builtins.property
+    def field_mask(self) -> _field_mask_pb2.FieldMask:
+        """Optional. The mask to control which fields of each run get returned."""
+
+    def __init__(
+        self,
+        *,
+        parent: _builtins.str = ...,
+        llm_agent_team_run_filter: Global___LlmAgentTeamRunFilter | None = ...,
+        page_token: _builtins.str = ...,
+        field_mask: _field_mask_pb2.FieldMask | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["field_mask", b"field_mask", "llm_agent_team_run_filter", b"llm_agent_team_run_filter"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["field_mask", b"field_mask", "llm_agent_team_run_filter", b"llm_agent_team_run_filter", "page_token", b"page_token", "parent", b"parent"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___ListLlmAgentTeamRunsRequest: _TypeAlias = ListLlmAgentTeamRunsRequest  # noqa: Y015
+
+@_typing.final
+class ListLlmAgentTeamRunsResponse(_message.Message):
+    """A page of runs of LLM agent teams, newest first."""
+
+    DESCRIPTOR: _descriptor.Descriptor
+
+    LLM_AGENT_TEAM_RUNS_FIELD_NUMBER: _builtins.int
+    NEXT_PAGE_TOKEN_FIELD_NUMBER: _builtins.int
+    next_page_token: _builtins.str
+    """The page token for the next page; empty when there are no more pages. No total is returned: counting
+    every matching run on every page would cost a second query per page.
+    """
+    @_builtins.property
+    def llm_agent_team_runs(self) -> _containers.RepeatedCompositeFieldContainer[Global___LlmAgentTeamRun]:
+        """The runs of this page."""
+
+    def __init__(
+        self,
+        *,
+        llm_agent_team_runs: _abc.Iterable[Global___LlmAgentTeamRun] | None = ...,
+        next_page_token: _builtins.str = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["llm_agent_team_runs", b"llm_agent_team_runs", "next_page_token", b"next_page_token"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___ListLlmAgentTeamRunsResponse: _TypeAlias = ListLlmAgentTeamRunsResponse  # noqa: Y015
+
+@_typing.final
+class GetLlmAgentTeamConfigSnapshotRequest(_message.Message):
+    """Request to get the LLM agent team configuration a run was executed with."""
+
+    DESCRIPTOR: _descriptor.Descriptor
+
+    PARENT_FIELD_NUMBER: _builtins.int
+    CONFIG_HASH_FIELD_NUMBER: _builtins.int
+    parent: _builtins.str
+    """Required. The agent the run belongs to.
+    Format: <pre><code>projects/&lt;project_uuid&gt;/agent</code></pre>
+    """
+    config_hash: _builtins.str
+    """Required. The <code>llm_agent_team_run_config_hash</code> of the run."""
+    def __init__(
+        self,
+        *,
+        parent: _builtins.str = ...,
+        config_hash: _builtins.str = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["config_hash", b"config_hash", "parent", b"parent"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___GetLlmAgentTeamConfigSnapshotRequest: _TypeAlias = GetLlmAgentTeamConfigSnapshotRequest  # noqa: Y015
+
+@_typing.final
+class LlmAgentTeamConfigSnapshot(_message.Message):
+    """An LLM agent team configuration as it was when a run was executed with it. Stored once per distinct configuration of a project, the first time a team was built from it."""
+
+    DESCRIPTOR: _descriptor.Descriptor
+
+    LLM_AGENT_TEAM_CONFIG_SNAPSHOT_CONFIG_HASH_FIELD_NUMBER: _builtins.int
+    LLM_AGENT_TEAM_CONFIG_SNAPSHOT_CCAI_SERVICE_NAME_FIELD_NUMBER: _builtins.int
+    LLM_AGENT_TEAM_CONFIG_SNAPSHOT_CCAI_SERVICE_CONFIG_FIELD_NUMBER: _builtins.int
+    CREATED_AT_FIELD_NUMBER: _builtins.int
+    llm_agent_team_config_snapshot_config_hash: _builtins.str
+    """SHA-256 (lower-case hex) of the canonical JSON of <code>llm_agent_team_config_snapshot_ccai_service_config</code>."""
+    llm_agent_team_config_snapshot_ccai_service_name: _builtins.str
+    """Resource name of the <code>CcaiService</code> the configuration was first built for."""
+    @_builtins.property
+    def llm_agent_team_config_snapshot_ccai_service_config(self) -> _struct_pb2.Struct:
+        """The configuration, in the shape of <code>CcaiService.ccai_service_config</code>."""
+
+    @_builtins.property
+    def created_at(self) -> _timestamp_pb2.Timestamp:
+        """When the snapshot was stored."""
+
+    def __init__(
+        self,
+        *,
+        llm_agent_team_config_snapshot_config_hash: _builtins.str = ...,
+        llm_agent_team_config_snapshot_ccai_service_name: _builtins.str = ...,
+        llm_agent_team_config_snapshot_ccai_service_config: _struct_pb2.Struct | None = ...,
+        created_at: _timestamp_pb2.Timestamp | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["created_at", b"created_at", "llm_agent_team_config_snapshot_ccai_service_config", b"llm_agent_team_config_snapshot_ccai_service_config"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["created_at", b"created_at", "llm_agent_team_config_snapshot_ccai_service_config", b"llm_agent_team_config_snapshot_ccai_service_config", "llm_agent_team_config_snapshot_ccai_service_name", b"llm_agent_team_config_snapshot_ccai_service_name", "llm_agent_team_config_snapshot_config_hash", b"llm_agent_team_config_snapshot_config_hash"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___LlmAgentTeamConfigSnapshot: _TypeAlias = LlmAgentTeamConfigSnapshot  # noqa: Y015
